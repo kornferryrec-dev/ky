@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Korn Ferry Careers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    padding: 15px 30px;
+    background: #0b3d2e;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Hero with image */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    color: white;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.btn {
+    background: #2e7d32;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+/* Cards */
+.jobs {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: auto;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* CTA Section */
+.cta {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');
+    background-size: cover;
+    color: white;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+
+.success {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #2e7d32;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    Korn Ferry
+</div>
+
+<div class="hero">
+    <h1>Join Our Team in Singapore!</h1>
+    <p>High-income opportunities in IT & Digital Marketing</p>
+    <button class="btn" onclick="openForm()">Apply Now</button>
+</div>
+
+<div class="jobs">
+    <div class="card">
+        <h3>IT Data Analyst</h3>
+        <ul>
+            <li>Analyze and manage datasets</li>
+            <li>Develop reports & insights</li>
+            <li>SQL & Python preferred</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Network Marketing Executive</h3>
+        <ul>
+            <li>Develop campaigns</li>
+            <li>Manage social media</li>
+            <li>Drive engagement</li>
+        </ul>
+    </div>
+</div>
+
+<div class="cta">
+    <h2>Ready to Start Your Career?</h2>
+    <p>Limited positions available – Apply now</p>
+    <button class="btn" onclick="openForm()">Contact Us to Apply Now</button>
+</div>
+
+<div id="formModal" class="modal">
+    <div class="modal-content">
+        <h3>Apply Now</h3>
+        <input type="text" placeholder="Full Name">
+        <input type="number" placeholder="Age">
+        <input type="text" placeholder="Contact Info">
+        <input type="text" placeholder="Nationality">
+        <input type="email" placeholder="Email">
+        <button class="btn" onclick="submitForm()">Submit</button>
+    </div>
+</div>
+
+<div id="successBox" class="success">
+    Application submitted successfully!
+</div>
+
+<script>
+function openForm() {
+    document.getElementById("formModal").style.display = "block";
+}
+
+function submitForm() {
+    document.getElementById("formModal").style.display = "none";
+    document.getElementById("successBox").style.display = "block";
+    setTimeout(() => {
+        document.getElementById("successBox").style.display = "none";
+    }, 3000);
+}
+
+window.onclick = function(event) {
+    let modal = document.getElementById("formModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
